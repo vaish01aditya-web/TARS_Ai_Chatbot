@@ -2,6 +2,7 @@
 import speech_recognition as sr
 import webbrowser
 import pyttsx3
+import music_library
 
 recognizer = sr.Recognizer()
 engine = pyttsx3.init()
@@ -22,6 +23,21 @@ def process_command(c):
     elif "open youtube" in c.lower():
         webbrowser.open("https://youtube.com")
     
+    elif c.lower().startswith("play "):
+
+        song = c.lower().replace("play ", "", 1).strip()
+
+        link = music_library.music_lib.get(song)
+
+        if link:
+            speak("Playing " + song)
+            webbrowser.open(link)
+
+        else:
+            speak("Sorry, this song is not in your music library.")
+            print("Song not found:", song)
+
+        
 
 if __name__ == "__main__":
 
